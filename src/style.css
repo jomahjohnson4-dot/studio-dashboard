@@ -1,0 +1,504 @@
+:root {
+  /* Premium Studio Palette */
+  --bg-deep: #0a0f1d;        /* Deep Premium Navy Base */
+  --bg-panel: #111827;       /* Mid Navy for Cards/Panels */
+  --bg-input: #1f2937;       /* Lighter Navy for buttons/fields */
+  
+  --text-primary: #ffffff;   /* Pure White Headline Text */
+  --text-muted: #9ca3af;     /* Clean Gray for Secondary Details */
+  
+  /* Brand Focal Accents */
+  --accent-orange: #ff6b00;  /* Explosive Neon Orange Core */
+  --accent-blue: #3b82f6;    /* Secondary Tech Blue */
+  --accent-green: #10b981;   /* System Success Green */
+  
+  --font-display: 'Syncopate', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  height: 100vh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Framework Layout Master Wrapper */
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Sidebar Styling Control Deck */
+.sidebar {
+  width: 260px;
+  background-color: var(--bg-panel);
+  border-right: 1px solid rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 1.5rem;
+}
+
+.sidebar-brand {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 3px;
+  margin-bottom: 4rem;
+  color: var(--text-primary);
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-grow: 1;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.menu-item i { font-size: 1rem; }
+
+.menu-item:hover, .menu-item.active {
+  color: var(--text-primary);
+  background-color: var(--bg-input);
+}
+
+.menu-item.active {
+  box-shadow: inset 3px 0 0 var(--accent-orange);
+}
+
+.version-tag {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Primary Workfield Content Viewport */
+.main-content {
+  flex-grow: 1;
+  padding: 3rem 4rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* Control Panel Main Header */
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  padding-bottom: 1.5rem;
+}
+
+.sys-path {
+  font-family: monospace;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--accent-orange);
+  margin-bottom: 0.5rem;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.clock-widget {
+  background-color: var(--bg-panel);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 1rem;
+}
+
+.timezone { color: var(--accent-orange); font-size: 0.8rem; margin-left: 4px; }
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: var(--accent-green);
+}
+
+.pulse-indicator {
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-green);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-green);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.4; }
+  50% { opacity: 1; box-shadow: 0 0 14px var(--accent-green); }
+  100% { opacity: 0.4; }
+}
+
+/* Data Core Metrics Row */
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+}
+
+.metric-card {
+  background-color: var(--bg-panel);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.metric-value {
+  font-family: monospace;
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.progress-bar-container {
+  height: 3px;
+  background-color: var(--bg-input);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: var(--accent-orange) !important;
+  transition: width 0.5s ease;
+}
+
+.progress-bar.accent { background-color: var(--accent-blue) !important; }
+
+/* Grid Dashboard Containers */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+.grid-panel {
+  background-color: var(--bg-panel);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-header h3 {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-action {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: var(--accent-orange);
+  cursor: pointer;
+}
+
+.panel-action:hover {
+  color: var(--text-primary);
+  text-shadow: 0 0 8px var(--accent-orange);
+}
+
+/* Logging Shell Terminal Box */
+.terminal-body {
+  padding: 1.5rem;
+  font-family: monospace;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  max-height: 280px;
+  background-color: #060913;
+  flex-grow: 1;
+}
+
+.terminal-body::-webkit-scrollbar { width: 6px; }
+.terminal-body::-webkit-scrollbar-track { background: var(--bg-deep); }
+.terminal-body::-webkit-scrollbar-thumb { background: var(--bg-input); border-radius: 3px; }
+.terminal-body::-webkit-scrollbar-thumb:hover { background: var(--accent-orange); }
+
+.log-line { line-height: 1.5; }
+.text-muted { color: var(--text-muted); }
+.text-success { color: var(--accent-green); }
+.text-warn { color: #facc15; }
+.text-cyber { color: var(--accent-orange); }
+
+/* Buttons & Action Controls */
+.actions-grid {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+  height: 100%;
+}
+
+.action-btn, .action-btn-primary {
+  padding: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.action-btn {
+  background-color: var(--bg-input);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+}
+
+.action-btn:hover {
+  border-color: var(--accent-orange);
+  background-color: rgba(255, 107, 0, 0.05);
+}
+
+.action-btn-primary {
+  background-color: var(--text-primary);
+  border: none;
+  color: #0a0f1d !important;
+  font-weight: 700;
+}
+
+.action-btn-primary:hover {
+  background-color: var(--accent-orange);
+  color: var(--text-primary) !important;
+}
+
+/* Lower Section Framework Modifications */
+.workspace-grid.lower-deck { background: transparent !important; border: none !important; }
+.workspace-grid.lower-deck .grid-panel { background-color: var(--bg-panel) !important; border: 1px solid rgba(255, 255, 255, 0.03) !important; }
+
+.asset-list-container { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.asset-row { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; background-color: var(--bg-deep); border-radius: 4px; font-family: monospace; font-size: 0.85rem; }
+.asset-id { color: var(--accent-orange); font-weight: bold; }
+.asset-name { color: var(--text-primary); flex-grow: 1; margin-left: 1.5rem; }
+
+.badge { font-size: 0.7rem; font-family: var(--font-display); padding: 0.25rem 0.6rem; border-radius: 3px; }
+.badge-ready { background-color: rgba(16, 185, 129, 0.1); color: var(--accent-green); }
+.badge-process { background-color: rgba(255, 107, 0, 0.1); color: var(--accent-orange); animation: pulseText 1.5s infinite ease-in-out; }
+.badge-hold { background-color: rgba(156, 163, 175, 0.1); color: var(--text-muted); }
+
+@keyframes pulseText { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+.specs-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; height: 100%; justify-content: center; }
+.spec-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.02); padding-bottom: 0.5rem; font-family: monospace; font-size: 0.85rem; }
+.spec-label { color: var(--text-muted); }
+.spec-value { color: var(--text-primary); font-weight: 600; }
+
+/* Dynamic View Switcher Engine Layout */
+.dashboard-view {
+  display: none;
+  flex-direction: column;
+  animation: fadeInView 0.4s ease forwards;
+}
+.dashboard-view.active { display: flex; }
+@keyframes fadeInView { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Media Adjustments */
+@media (max-width: 1024px) {
+  .workspace-grid { grid-template-columns: 1fr; }
+  .dashboard-container { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; padding: 1.5rem; }
+  .sidebar-brand { margin-bottom: 1.5rem; }
+  .sidebar-menu { flex-direction: row; }
+  body { overflow-y: auto; }
+}/* ==========================================
+   ULTRA-PREMIUM LUXURY DESIGN SYSTEM 
+   ========================================== */
+
+/* 1. Add subtle depth to the core body background */
+body {
+  background: radial-gradient(circle at 80% 20%, #111a30 0%, var(--bg-deep) 70%) !important;
+}
+
+/* 2. Glassmorphism and glowing borders for the cards */
+.grid-panel, .metric-card, .clock-widget {
+  background: rgba(17, 24, 39, 0.7) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 107, 0, 0.08) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Elevate panels gracefully on hover */
+.grid-panel:hover, .metric-card:hover {
+  border-color: rgba(255, 107, 0, 0.25) !important;
+  transform: translateY(-2px);
+}
+
+/* 3. High-end subtle glow on the neon orange metric loaders */
+.progress-bar {
+  box-shadow: 0 0 12px rgba(255, 107, 0, 0.6);
+  position: relative;
+}
+
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  animation: barShine 3s infinite linear;
+}
+
+@keyframes barShine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* 4. Luxury typography style update for page title */
+.page-title {
+  letter-spacing: 2px !important;
+  background: linear-gradient(135deg, #ffffff 30%, var(--text-muted) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* 5. Clean, custom sleek row layouts for asset items */
+.asset-row {
+  border: 1px solid rgba(255, 255, 255, 0.02) !important;
+  background: rgba(6, 9, 19, 0.6) !important;
+  transition: all 0.3s ease;
+}
+
+.asset-row:hover {
+  background: rgba(255, 107, 0, 0.03) !important;
+  border-color: rgba(255, 107, 0, 0.15) !important;
+  padding-left: 1.25rem; /* Smooth text nudge when hovered */
+}/* ==========================================
+   TELEMETRY SOUND WAVEFORM EQUALIZER
+   ========================================== */
+
+.audio-wave-bars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 80px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.wave-bar {
+  display: block;
+  width: 5px;
+  height: 15px;
+  background: linear-gradient(to top, var(--accent-blue), var(--accent-orange));
+  border-radius: 4px;
+  animation: equalize 1.2s ease-in-out infinite alternate;
+  box-shadow: 0 0 8px rgba(255, 107, 0, 0.2);
+}
+
+/* Stagger bar timelines to form an organic rhythm bounce */
+.wave-bar:nth-child(2)  { animation-delay: 0.1s; height: 35px; }
+.wave-bar:nth-child(3)  { animation-delay: 0.3s; height: 55px; }
+.wave-bar:nth-child(4)  { animation-delay: 0.2s; height: 20px; }
+.wave-bar:nth-child(5)  { animation-delay: 0.5s; height: 65px; }
+.wave-bar:nth-child(6)  { animation-delay: 0.15s; height: 40px; }
+.wave-bar:nth-child(7)  { animation-delay: 0.4s; height: 75px; }
+.wave-bar:nth-child(8)  { animation-delay: 0.25s; height: 30px; }
+.wave-bar:nth-child(9)  { animation-delay: 0.6s; height: 80px; }
+.wave-bar:nth-child(10) { animation-delay: 0.35s; height: 45px; }
+.wave-bar:nth-child(11) { animation-delay: 0.1s; height: 60px; }
+.wave-bar:nth-child(12) { animation-delay: 0.45s; height: 25px; }
+.wave-bar:nth-child(13) { animation-delay: 0.2s; height: 50px; }
+.wave-bar:nth-child(14) { animation-delay: 0.55s; height: 35px; }
+.wave-bar:nth-child(15) { animation-delay: 0.3s; height: 15px; }
+
+@keyframes equalize {
+  0% {
+    transform: scaleY(0.3);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scaleY(1.1);
+    opacity: 1;
+    filter: drop-shadow(0 0 12px var(--accent-orange));
+  }
+}/* ==========================================
+   STRICT VIEWPORT ROUTING ENGINE
+   ========================================== */
+
+.dashboard-view {
+  display: none !important; /* Forces layout to collapse off-screen entirely */
+  flex-direction: column;
+  animation: fadeInView 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dashboard-view.active {
+  display: flex !important; /* Reveals the chosen module beautifully */
+}
+
+@keyframes fadeInView {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
